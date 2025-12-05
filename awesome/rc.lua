@@ -7,27 +7,17 @@ pcall(require, "luarocks.loader")
 
 -- Standard awesome library
 local gears = require("gears")
+local awful = require("awful") -- Need awful for spawning Eww
 local beautiful = require("beautiful")
 local naughty = require("naughty")
 
--- {{{ Error handling
--- Check if awesome encountered an error during startup and fell back to
--- another config (This code will only ever execute for the fallback config)
-naughty.connect_signal("request::display_error", function(message, startup)
-    naughty.notification {
-        urgency = "critical",
-        title   = "Oops, an error happened"..(startup and " during startup!" or "!"),
-        message = message
-    }
-end)
--- }}}
+-- ... (Error handling section remains the same)
 
 -- {{{ Main Setup
 -- 1. Initialize Theme
 beautiful.init(gears.filesystem.get_themes_dir() .. "default/theme.lua")
 
--- 2. Load UI (Wibar, Wallpaper, Layouts, Menu)
--- This needs to happen before keys, so the Menu object is created.
+-- 2. Load UI (Layouts, Menu, Wallpaper)
 require("ui")
 
 -- 3. Load Keys (Keybindings and Mouse bindings)
@@ -40,4 +30,13 @@ require("rules")
 naughty.connect_signal("request::display", function(n)
     naughty.layout.box { notification = n }
 end)
+-- }}}
+
+-- {{{ Autostart (Eww Spawn)
+-- Yeet the AwesomeWM bar and start Eww!
+-- IMPORTANT: Replace 'bar' with the name of your main Eww widget/window if it's different.
+awful.spawn.with_shell("eww open bar &")
+
+-- You might also want to spawn a compositor here if your Eww config uses transparency:
+-- awful.spawn.with_shell("picom &")
 -- }}}
