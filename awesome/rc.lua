@@ -11,7 +11,17 @@ local awful = require("awful") -- Need awful for spawning Eww
 local beautiful = require("beautiful")
 local naughty = require("naughty")
 
--- ... (Error handling section remains the same)
+-- {{{ Error handling
+-- Check if awesome encountered an error during startup and fell back to
+-- another config (This code will only ever execute for the fallback config)
+naughty.connect_signal("request::display_error", function(message, startup)
+    naughty.notification {
+        urgency = "critical",
+        title   = "Oops, an error happened"..(startup and " during startup!" or "!"),
+        message = message
+    }
+end)
+-- }}}
 
 -- {{{ Main Setup
 -- 1. Initialize Theme
@@ -31,11 +41,7 @@ naughty.connect_signal("request::display", function(n)
 end)
 -- }}}
 
--- {{{ Autostart (Eww Spawn)
--- Yeet the AwesomeWM bar and start Eww!
--- IMPORTANT: Replace 'bar' with the name of your main Eww widget/window if it's different.
 awful.spawn.with_shell("polybar &")
-
--- You might also want to spawn a compositor here if your Eww config uses transparency:
--- awful.spawn.with_shell("picom &")
+awful.spawn.with_shell("picom &")
+awful.spawn.with_shell("feh --bg-fill $HOME/Wallpaper/awesome.png") 
 -- }}}
