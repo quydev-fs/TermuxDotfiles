@@ -11,7 +11,7 @@ theme.font                 = "sans 9"
 theme.monospace_font       = "monospace 9"
 
 theme.useless_gap          = 5
-theme.border_radius        = 8
+theme.border_radius        = 20
 
 theme.border_width         = 1
 theme.border_normal        = theme.gruvbox_bg_alt
