@@ -15,8 +15,7 @@ local naughty = require("naughty")
 
 -- {{{ Main Setup
 -- 1. Initialize Theme
-beautiful.init(gears.filesystem.get_themes_dir() .. "default/theme.lua")
-
+beautiful.init(gears.filesystem.get_configuration_dir() .. "themes/gruvbox_mat_dark_soft.lua") 
 -- 2. Load UI (Layouts, Menu, Wallpaper)
 require("ui")
 
