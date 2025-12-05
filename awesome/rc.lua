@@ -35,7 +35,7 @@ end)
 -- {{{ Autostart (Eww Spawn)
 -- Yeet the AwesomeWM bar and start Eww!
 -- IMPORTANT: Replace 'bar' with the name of your main Eww widget/window if it's different.
-awful.spawn.with_shell("eww open bar &")
+awful.spawn.with_shell("polybar &")
 
 -- You might also want to spawn a compositor here if your Eww config uses transparency:
 -- awful.spawn.with_shell("picom &")
