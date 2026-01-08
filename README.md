@@ -20,6 +20,5 @@ pkg i pulseaudio awesomewm polybar kitty rofi picom cava git
 
 and clone the repo
 ```bash
-git clone https://github.com/quydev-fs/TermuxAwesome
-WM
+git clone https://github.com/quydev-fs/TermuxAwesomeWM .config
 ```
